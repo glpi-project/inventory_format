@@ -34,6 +34,27 @@ class Schema extends TestCase
         $this->assertTrue($instance->validate($json));
     }
 
+    public function testValidateControllerPnpDeviceId(): void
+    {
+        $json = json_decode(json_encode([
+            'deviceid' => 'myid',
+            'content' => [
+                'versionclient' => 'GLPI-Agent_v1.0',
+                'controllers' => [
+                    ['name' => 'PCI controller', 'pnpdeviceid' => 'PCI\VEN_8086&DEV_100E\3&267A616A&0&18'],
+                    ['name' => 'Controller without a reported PnP instance ID'],
+                ],
+            ],
+        ]));
+        $instance = new \Glpi\Inventory\Schema();
+        $this->assertTrue($instance->validate($json));
+
+        $json->content->controllers[0]->pnpdeviceid = 42;
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('pnpdeviceid');
+        $instance->validate($json);
+    }
+
     public function testValidateVersionClient(): void
     {
         //required "versionclient" is missing
