@@ -292,6 +292,13 @@
                   "00:02.1"
                 ]
               },
+              "pnpdeviceid": {
+                "type": "string",
+                "title": "Windows Plug and Play device instance ID of the PCI controller",
+                "examples": [
+                  "PCI\\VEN_8086&DEV_100E&SUBSYS_001E8086&REV_02\\3&267A616A&0&18"
+                ]
+              },
               "productid": {
                 "type": "string",
                 "examples": [
